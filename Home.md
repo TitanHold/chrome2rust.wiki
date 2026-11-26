@@ -27,7 +27,7 @@ Welcome to the official documentation hub for **`chrome2rust` (`v0.2.2`)** — a
 | `chrome2rust` (`.exe`) | Unified CLI, cache/User Data forensic orchestrator, MCP subcommand, & GUI launcher | Windows, Linux, macOS |
 | `chrome2rust-win32.exe` | Native zero-GPU Win32 Common Controls GUI via **WinSafe `0.0.29`** | Windows (default GUI) |
 | `chrome2rust-iced` (`.exe`) | Cross-platform **Iced `0.14`** desktop GUI (`wgpu` + `tiny-skia` fallback) | Linux, macOS, Windows (`--iced`) |
-| `chrome2rust-mcp` (`.exe`) | Standalone JSON-RPC 2.0 `stdio` Model Context Protocol (MCP) server (8 tools) | Windows, Linux, macOS |
+| `chrome2rust-mcp` (`.exe`) | Standalone JSON-RPC 2.0 `stdio` Model Context Protocol (MCP) server (29 tools) | Windows, Linux, macOS |
 
 ---
 
@@ -74,7 +74,8 @@ chrome2rust mcp
 
 ### Forensics, Reporting & Automation
 - **[Chrome Cache & Artifact Forensics](Chrome-Cache-and-Artifact-Forensics)** — Deep dive into Simple Cache (`*_0`/`*_1`), Blockfile (`index`/`data_N`/`f_xxxxxx`), Chromium SQLite tables, SNSS sessions, LevelDB, and OS decryption (`--decrypt`).
-- **[Reports & Forensic Exports](Reports-and-Forensic-Exports)** — Air-gapped HTML, JSON, Markdown, bundled reports, cache exports (CSV/TSV/HTML/XML/JSON/URLs), and Merkle custody manifests.
+- **[Multi-Browser & Media Carving](Multi-Browser-and-Media-Carving)** — Pure-Rust Firefox (`fx`), Opera (`opera`), Safari (`safari`), cross-browser `unified` correlation, `search-queries` extraction, and EXIF/GPS + video carving (`carve`).
+- **[Reports & Forensic Exports](Reports-and-Forensic-Exports)** — Air-gapped HTML, JSON, Markdown, `guap-export` 7-format tables (CSV/TSV/JSON/JSONL/HTML/HTML-Vertical/Markdown), and Merkle custody manifests.
 - **[Validation Rules & Status Codes](Validation-Rules-and-Status-Codes)** — `ChromeError` diagnostics, `WarningSeverity` (`info`, `warn`, `error`), MIME mismatch flags, and deterministic CLI exit codes.
-- **[CLI Reference](CLI-Reference)** — Global flags (`--pick`, `--audit-manifest`, `--log-level`) and all 9 subcommands (`profiles`, `sniff`, `cache`, `analyze`, `report`, `custody`, `pick`, `gui`, `mcp`).
-- **[MCP Server Guide](MCP-Server-Guide)** — JSON-RPC 2.0 `stdio` setup (`mcp.json`, Smithery) and all 8 read-only MCP forensic tools.
+- **[CLI Reference](CLI-Reference)** — Global flags (`--pick`, `--audit-manifest`, `--log-level`) and all 15 subcommands (`profiles`, `sniff`, `cache`, `analyze`, `report`, `custody`, `pick`, `gui`, `mcp`, `fx`, `opera`, `safari`, `unified`, `search-queries`, `carve`).
+- **[MCP Server Guide](MCP-Server-Guide)** — JSON-RPC 2.0 `stdio` setup (`mcp.json`, Smithery) and all 29 read-only MCP forensic tools.

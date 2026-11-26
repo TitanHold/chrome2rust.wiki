@@ -18,10 +18,10 @@ chrome2rust-iced ─┴───────────────────
 | :--- | :---: | :--- |
 | **`chrome2rust-core`** | Yes | Browser/profile auto-discovery (`discovery`), magic-byte MIME & extension sniffer (`magic`), Chromium WebKit/PRTime timestamp conversion (`time`), best-effort OS keyring / AES-GCM decryption (`crypto`), SQLite safe read helpers (`sqlite_util`), structured errors/warnings (`error`), and `tracing` logging (`logging`). |
 | **`chrome2rust-cache`** | Yes | **Simple Cache** (`*_0`/`*_1`) & **Blockfile** (`index`/`data_N`/`f_xxxxxx`) parsers, Chromium `Pickle` HTTP header/X.509 decoder (`pickle`), `gzip`/`brotli`/`zstd`/`deflate` stream decompression (`decompress`), and multi-format table/payload exporter (`export`). |
-| **`chrome2rust-forensics`** | Yes | Read-only User Data analysis across `History`, `Cookies`, `Login Data`, `Web Data`, `Bookmarks`, `Preferences`, `Extensions`, `Sessions` (SNSS), `Local State`, LevelDB/IndexedDB `Storage`, security findings, unified `timeline`, and SHA-256 balanced Merkle tree `custody`. |
-| **`chrome2rust-report`** | Yes | Air-gapped standalone HTML (strict CSP, light/dark toggle, interactive search), JSON, Markdown, and multi-format bundled report generation (`UserDataReport`). |
-| **`chrome2rust-mcp`** | Yes | JSON-RPC 2.0 `stdio` MCP server exposing 8 read-only forensic tools (`chrome2rust_profiles` .. `chrome2rust_custody`). |
-| **`chrome2rust-cli`** | Yes | `clap`-based CLI (`chrome2rust`) with 9 subcommands, `--pick` native OS dialogs, `--audit-manifest`, and GUI launcher. |
+| **`chrome2rust-forensics`** | Yes | Read-only browser forensics across Chromium User Data (`History`, `Cookies`, `Login Data`, `Web Data`, `Bookmarks`, `Preferences`, `Extensions`, SNSS `Sessions`, `Local State`, LevelDB/IndexedDB `Storage`), plus **Firefox (`fx`)**, **Opera (`opera`)**, **Safari (`safari`)**, cross-browser **`unified`** timelines, **`search-queries`**, image/EXIF/GPS & video **`carve`**, unified `timeline`, and SHA-256 Merkle `custody`. |
+| **`chrome2rust-report`** | Yes | Air-gapped standalone HTML (strict CSP, light/dark toggle, interactive search), JSON, Markdown, bundled report generation (`UserDataReport`), and `guap-export` / `guap-table` tabular exports (`table_export.rs`). |
+| **`chrome2rust-mcp`** | Yes | JSON-RPC 2.0 `stdio` MCP server built with `guap-mcp`, exposing 29 read-only forensic tools (`chrome2rust_profiles` .. `chrome2rust_unified_history`). |
+| **`chrome2rust-cli`** | Yes | `clap`-based CLI (`chrome2rust`) with 15 subcommands, `--pick` native OS dialogs, `--audit-manifest`, and GUI launcher. |
 | **`chrome2rust-win32`** | Win32 FFI | Native Windows Common Controls GUI built on `winsafe 0.0.29` (ComCtl v6, PerMonitorV2 DPI). |
 | **`chrome2rust-iced`** | Yes | Cross-platform desktop GUI built on `iced 0.14` (`wgpu` + `tiny-skia` CPU fallback). |
 

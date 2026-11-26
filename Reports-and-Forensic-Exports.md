@@ -31,6 +31,8 @@ chrome2rust report "%LOCALAPPDATA%\Google\Chrome\User Data\Default" \
 
 ---
 
-## 3. Chain-of-Custody & Merkle Root (`chrome2rust custody`)
+## 3. Chain-of-Custody & Merkle Root (`chrome2rust custody`) & `guap-export`
 
 `chrome2rust_forensics::custody` hashes every discovered artifact file with SHA-256 and builds a deterministic balanced **SHA-256 Merkle root** written to CSV or JSON via `-o` / `--output-manifest` (or globally via `--audit-manifest`).
+
+Multi-browser, unified, search-query, and carved-media tables route through `chrome2rust-report` and `guap-export`, adding 7 deterministic formats (`csv`, `tsv`, `json`, `jsonl`, `html`, `html-vertical`, `markdown`) with automatic RFC-4180 CSV/TSV formula neutralization (`=`, `+`, `-`, `@`, `\t`, `\r`).

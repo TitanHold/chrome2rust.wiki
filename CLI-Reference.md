@@ -15,7 +15,7 @@ Invoking `chrome2rust` with no arguments launches the platform-default desktop G
 
 ---
 
-## 2. Subcommands (9 Total)
+## 2. Subcommands (15 Total)
 
 ### 1. `profiles` — Discover Local Browsers & Caches
 ```bash
@@ -81,4 +81,34 @@ chrome2rust gui [PATH] [--iced] [--decrypt] [--key <KEY_OR_HEX>]
 ### 9. `mcp` — Model Context Protocol Server
 ```bash
 chrome2rust mcp [--tools]
+```
+
+### 10. `fx` — Mozilla Firefox & Gecko Forensics
+```bash
+chrome2rust fx <cache|history|cookies|bookmarks|downloads|formhistory|addons|sessions> [OPTIONS]
+```
+
+### 11. `opera` — Opera Blink & Presto Forensics
+```bash
+chrome2rust opera <cache|history> [OPTIONS]
+```
+
+### 12. `safari` — Apple Safari Forensics
+```bash
+chrome2rust safari <cache|history|bookmarks> [OPTIONS]
+```
+
+### 13. `unified` — Cross-Browser Aggregated Views
+```bash
+chrome2rust unified <history|downloads|addons|bookmarks|autofill> [OPTIONS]
+```
+
+### 14. `search-queries` — Search Engine Query Extractor
+```bash
+chrome2rust search-queries [OPTIONS]
+```
+
+### 15. `carve` — Image & Video Signature Carving
+```bash
+chrome2rust carve <images|video> [OPTIONS]
 ```

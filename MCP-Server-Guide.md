@@ -34,12 +34,14 @@ chrome2rust-mcp --tools
 - `initialize` — Returns `protocolVersion: "2024-11-05"`, `capabilities: { "tools": {} }`, and `serverInfo` (`chrome2rust-mcp` `v0.2.2`).
 - `ping` — Health check returning `{}`.
 - `notifications/*` (`notifications/initialized`, `notifications/cancelled`) — Handled silently with no response frame.
-- `tools/list` — Returns JSON Schema definitions for all 8 tools.
+- `tools/list` — Returns JSON Schema definitions for all 29 tools.
 - `tools/call` — Executes read-only cache/forensic tools and returns `content: [{ "type": "text", "text": "..." }]` with `isError`.
 
 ---
 
-## 3. Exposed MCP Tools (8 Total — Read-Only Safe)
+## 3. Exposed MCP Tools (29 Total — Read-Only Safe)
+
+### Core Chromium Cache & User Data Tools (8)
 
 | Tool Name | Required Inputs | Optional Inputs | Description |
 | :--- | :--- | :--- | :--- |
@@ -51,6 +53,18 @@ chrome2rust-mcp --tools
 | **`chrome2rust_analyze`** | `path` | `decrypt`, `hashes` | Run full read-only User Data forensics (history, downloads, cookies, logins, extensions, sessions, storage, timeline). |
 | **`chrome2rust_report`** | `path`, `output` | `format` (`html`\|`json`\|`markdown`\|`all`), `decrypt` | Generate standalone HTML, JSON, Markdown, or bundled forensic reports. |
 | **`chrome2rust_custody`** | `path` | `output_manifest` | Compute deterministic SHA-256 artifact digests and balanced Merkle root manifest. |
+
+### Multi-Browser, Unified & Media-Carving Tools (`v0.2.2`, 21 Read-Only Tools)
+
+All 21 multi-browser and carving tools carry `readOnlyHint: true`:
+
+| Family | Tool Names |
+| :--- | :--- |
+| **Firefox (`fx`, 8)** | `chrome2rust_fx_cache`, `chrome2rust_fx_history`, `chrome2rust_fx_cookies`, `chrome2rust_fx_bookmarks`, `chrome2rust_fx_downloads`, `chrome2rust_fx_formhistory`, `chrome2rust_fx_addons`, `chrome2rust_fx_sessions` |
+| **Opera (2)** | `chrome2rust_opera_cache`, `chrome2rust_opera_history` |
+| **Safari (3)** | `chrome2rust_safari_cache`, `chrome2rust_safari_history`, `chrome2rust_safari_bookmarks` |
+| **Unified (5)** | `chrome2rust_unified_history`, `chrome2rust_unified_downloads`, `chrome2rust_unified_addons`, `chrome2rust_unified_bookmarks`, `chrome2rust_unified_autofill` |
+| **Search & Carving (3)** | `chrome2rust_search_queries`, `chrome2rust_carve_images`, `chrome2rust_carve_video` |
 
 > [!NOTE]
 > Destructive cache deletion (`chrome2rust cache delete`) is intentionally **not** exposed to MCP agents.

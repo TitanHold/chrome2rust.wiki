@@ -10,6 +10,7 @@
 
 ### Core Reference
 - [Chrome Cache & Artifact Forensics](Chrome-Cache-and-Artifact-Forensics)
+- [Multi-Browser & Media Carving](Multi-Browser-and-Media-Carving)
 - [Validation Rules & Status Codes](Validation-Rules-and-Status-Codes)
 - [Reports & Forensic Exports](Reports-and-Forensic-Exports)
 
