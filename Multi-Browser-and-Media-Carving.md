@@ -13,9 +13,9 @@ Inspects Mozilla Firefox and Gecko-based profiles (`cache2/entries`, `places.sql
 
 | CLI Subcommand | MCP Tool ID | Description |
 | :--- | :--- | :--- |
-| `fx cache` | `chrome2rust_fx_cache` | Inspect Mozilla Firefox `cache2/entries` HTTP cache (`MZCacheView` equivalent) |
-| `fx history` | `chrome2rust_fx_history` | Inspect browsing history from `places.sqlite` (`MZHistoryView` equivalent) |
-| `fx cookies` | `chrome2rust_fx_cookies` | Inspect `cookies.sqlite` metadata only with secret values omitted (`MZCookiesView` equivalent) |
+| `fx cache` | `chrome2rust_fx_cache` | Inspect Mozilla Firefox `cache2/entries` HTTP cache |
+| `fx history` | `chrome2rust_fx_history` | Inspect browsing history from `places.sqlite` |
+| `fx cookies` | `chrome2rust_fx_cookies` | Inspect `cookies.sqlite` metadata only with secret values omitted |
 | `fx bookmarks` | `chrome2rust_fx_bookmarks` | Inspect bookmarks from `places.sqlite` and `bookmarkbackups/*.jsonlz4` (`mozLz40\0`) |
 | `fx downloads` | `chrome2rust_fx_downloads` | Inspect Firefox downloads from `places.sqlite` `moz_annos` |
 | `fx formhistory` | `chrome2rust_fx_formhistory` | Inspect non-credential form autofill history (`formhistory.sqlite`) |
@@ -31,7 +31,7 @@ Supports both Blink-based Opera profiles and legacy Presto (`dcache4.url`, `glob
 
 | CLI Subcommand | MCP Tool ID | Description |
 | :--- | :--- | :--- |
-| `opera cache` | `chrome2rust_opera_cache` | Inspect Opera Blink & Presto (`dcache4.url`) HTTP caches (`OperaCacheView` equivalent) |
+| `opera cache` | `chrome2rust_opera_cache` | Inspect Opera Blink & Presto (`dcache4.url`) HTTP caches |
 | `opera history` | `chrome2rust_opera_history` | Inspect Opera Blink `History` SQLite & Presto `global_history.dat` / `opera6.adr` |
 
 ### Apple Safari (`chrome2rust safari`)
@@ -39,8 +39,8 @@ Pure-Rust Apple binary `bplist00` (`plist`), `Cache.db`, and `History.db` parser
 
 | CLI Subcommand | MCP Tool ID | Description |
 | :--- | :--- | :--- |
-| `safari cache` | `chrome2rust_safari_cache` | Inspect Apple Safari `Cache.db` & `fsCachedData` (`SafariCacheView` equivalent) |
-| `safari history` | `chrome2rust_safari_history` | Inspect Apple Safari `History.db` & `History.plist` (`SafariHistoryView` equivalent) |
+| `safari cache` | `chrome2rust_safari_cache` | Inspect Apple Safari `Cache.db` & `fsCachedData` |
+| `safari history` | `chrome2rust_safari_history` | Inspect Apple Safari `History.db` & `History.plist` |
 | `safari bookmarks` | `chrome2rust_safari_bookmarks` | Inspect Apple Safari `Bookmarks.plist` recursively (`bplist00` or XML plist) |
 
 ---
@@ -51,12 +51,12 @@ Correlates normalized artifacts across Chrome, Edge, Brave, Opera, Firefox, and 
 
 | CLI Subcommand | MCP Tool ID | Capability |
 | :--- | :--- | :--- |
-| `unified history` | `chrome2rust_unified_history` | Aggregate normalized browsing history across browsers (`BrowsingHistoryView` equivalent) |
-| `unified downloads` | `chrome2rust_unified_downloads` | Aggregate normalized download histories across browsers (`BrowserDownloadsView` equivalent) |
-| `unified addons` | `chrome2rust_unified_addons` | Aggregate normalized extensions/add-ons and risk flags (`BrowserAddonsView` equivalent) |
-| `unified bookmarks` | `chrome2rust_unified_bookmarks` | Aggregate normalized bookmarks across browsers (`WebBrowserBookmarksView` equivalent) |
+| `unified history` | `chrome2rust_unified_history` | Aggregate normalized browsing history across browsers |
+| `unified downloads` | `chrome2rust_unified_downloads` | Aggregate normalized download histories across browsers |
+| `unified addons` | `chrome2rust_unified_addons` | Aggregate normalized extensions/add-ons and risk flags |
+| `unified bookmarks` | `chrome2rust_unified_bookmarks` | Aggregate normalized bookmarks across browsers |
 | `unified autofill` | `chrome2rust_unified_autofill` | Aggregate non-credential form autofill across Chromium `Web Data` & Firefox `formhistory.sqlite` |
-| `search-queries` | `chrome2rust_search_queries` | Extract search engine queries from history, cache URLs/`Referer` headers, and sessions (`MyLastSearch` equivalent) |
+| `search-queries` | `chrome2rust_search_queries` | Extract search engine queries from history, cache URLs/`Referer` headers, and sessions |
 
 ---
 
@@ -66,5 +66,5 @@ Performs magic-byte media carving across browser caches and evidence directories
 
 | CLI Subcommand | MCP Tool ID | Capability |
 | :--- | :--- | :--- |
-| `carve images` | `chrome2rust_carve_images` | Carve cached images with magic-byte validation, dimensions & pure-Rust TIFF/EXIF + GPS metadata (`ImageCacheViewer` equivalent) |
-| `carve video` | `chrome2rust_carve_video` | Carve cached videos (`MP4`/`M4S`, `WebM`, `MPEG-TS`, `HLS .m3u8`, `DASH .mpd`) & 3-pass segment reassembly (`VideoCacheView` equivalent) |
+| `carve images` | `chrome2rust_carve_images` | Carve cached images with magic-byte validation, dimensions & pure-Rust TIFF/EXIF + GPS metadata |
+| `carve video` | `chrome2rust_carve_video` | Carve cached videos (`MP4`/`M4S`, `WebM`, `MPEG-TS`, `HLS .m3u8`, `DASH .mpd`) & 3-pass segment reassembly |
