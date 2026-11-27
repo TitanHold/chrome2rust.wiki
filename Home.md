@@ -3,7 +3,7 @@
 Welcome to the official documentation hub for **`chrome2rust` (`v0.2.2`)** — a **100% pure-Rust Chromium-family HTTP cache inspector, read-only `User Data` forensic workstation, dual desktop console (`WinSafe Win32` + `Iced 0.14`), CLI orchestrator, and Model Context Protocol (MCP) server**.
 
 - **Repository:** <https://github.com/adpaolucci/chrome2rust>
-- **Ecosystem Hub:** <https://chrome2rust.guap.ca> (part of the GUAP ecosystem)
+- **Ecosystem Hub:** <https://guap.ca/chrome2rust/> (part of the GUAP ecosystem)
 - **Current Version:** `0.2.2` (`Rust 2024 Edition`, requires Rust `1.88+`)
 - **License:** Apache-2.0
 
