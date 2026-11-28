@@ -4,7 +4,7 @@ Welcome to the official documentation hub for **`chrome2rust` (`v0.2.2`)** — a
 
 - **Repository:** <https://github.com/adpaolucci/chrome2rust>
 - **Ecosystem Hub:** <https://guap.ca/chrome2rust/> (part of the GUAP ecosystem)
-- **Current Version:** `0.2.2` (`Rust 2024 Edition`, requires Rust `1.88+`)
+- **Current Version:** `0.2.2` (`Rust 2024 Edition`, requires Rust `1.89+`)
 - **License:** Apache-2.0
 
 ---
@@ -65,7 +65,7 @@ chrome2rust mcp
 
 ### Getting Started & Architecture
 - **[Workspace Architecture](Architecture)** — 8-crate dependency graph, discovery engine, Simple Cache / Blockfile backends, and User Data forensic pipeline.
-- **[Building, Testing & CI/CD](Building-Testing-and-CI-CD)** — Rust `1.88+` (2024 edition) toolchain setup, Linux/Windows/macOS dependencies, GitHub Actions CI, `cargo-deny`, Release workflows, and `packaging/` WinGet/Homebrew manifests.
+- **[Building, Testing & CI/CD](Building-Testing-and-CI-CD)** — Rust `1.89+` (2024 edition) toolchain setup, Linux/Windows/macOS dependencies, GitHub Actions CI, CodeQL, `cargo-deny`, Policy G10 Release workflows, and `packaging/` WinGet/Homebrew manifests.
 
 ### Desktop GUIs, Decisions & Hardening
 - **[Dual-GUI Guide (Win32 & Iced)](Dual-GUI-Guide)** — Feature walkthrough, launcher behavior, ComCtl v6 manifest, cache/forensic tabs, image preview, and WinSafe/Iced comparison.
@@ -78,4 +78,4 @@ chrome2rust mcp
 - **[Reports & Forensic Exports](Reports-and-Forensic-Exports)** — Air-gapped HTML, JSON, Markdown, `guap-export` 7-format tables (CSV/TSV/JSON/JSONL/HTML/HTML-Vertical/Markdown), and Merkle custody manifests.
 - **[Validation Rules & Status Codes](Validation-Rules-and-Status-Codes)** — `ChromeError` diagnostics, `WarningSeverity` (`info`, `warn`, `error`), MIME mismatch flags, and deterministic CLI exit codes.
 - **[CLI Reference](CLI-Reference)** — Global flags (`--pick`, `--audit-manifest`, `--log-level`) and all 15 subcommands (`profiles`, `sniff`, `cache`, `analyze`, `report`, `custody`, `pick`, `gui`, `mcp`, `fx`, `opera`, `safari`, `unified`, `search-queries`, `carve`).
-- **[MCP Server Guide](MCP-Server-Guide)** — JSON-RPC 2.0 `stdio` setup (`mcp.json`, Smithery) and all 29 read-only MCP forensic tools.
+- **[MCP Server Guide](MCP-Server-Guide)** — JSON-RPC 2.0 `stdio` setup (`mcp.json`, Smithery), `ReadOnlyOnly` (`-32003`) / `--dry-run-only` / `--allow-mutating` policy gates, and all 29 MCP forensic tools (`27` read-only + `2` mutating/disk-writing).

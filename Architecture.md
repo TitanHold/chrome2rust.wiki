@@ -1,6 +1,6 @@
 # Workspace Architecture (`chrome2rust`)
 
-`chrome2rust` uses an **8-crate Cargo workspace** (`resolver = "2"`, Rust 2024 Edition, MSRV `1.88`) strictly separating read-only browser discovery, cache parsing, SQLite/LevelDB forensics, report rendering, CLI/MCP automation, and desktop GUIs.
+`chrome2rust` uses an **8-crate Cargo workspace** (`resolver = "2"`, Rust 2024 Edition, MSRV `1.89`) strictly separating read-only browser discovery, cache parsing, SQLite/LevelDB forensics, report rendering, CLI/MCP automation, and desktop GUIs.
 
 ---
 
@@ -20,7 +20,7 @@ chrome2rust-iced ─┴───────────────────
 | **`chrome2rust-cache`** | Yes | **Simple Cache** (`*_0`/`*_1`) & **Blockfile** (`index`/`data_N`/`f_xxxxxx`) parsers, Chromium `Pickle` HTTP header/X.509 decoder (`pickle`), `gzip`/`brotli`/`zstd`/`deflate` stream decompression (`decompress`), and multi-format table/payload exporter (`export`). |
 | **`chrome2rust-forensics`** | Yes | Read-only browser forensics across Chromium User Data (`History`, `Cookies`, `Login Data`, `Web Data`, `Bookmarks`, `Preferences`, `Extensions`, SNSS `Sessions`, `Local State`, LevelDB/IndexedDB `Storage`), plus **Firefox (`fx`)**, **Opera (`opera`)**, **Safari (`safari`)**, cross-browser **`unified`** timelines, **`search-queries`**, image/EXIF/GPS & video **`carve`**, unified `timeline`, and SHA-256 Merkle `custody`. |
 | **`chrome2rust-report`** | Yes | Air-gapped standalone HTML (strict CSP, light/dark toggle, interactive search), JSON, Markdown, bundled report generation (`UserDataReport`), and `guap-export` / `guap-table` tabular exports (`table_export.rs`). |
-| **`chrome2rust-mcp`** | Yes | JSON-RPC 2.0 `stdio` MCP server built with `guap-mcp`, exposing 29 read-only forensic tools (`chrome2rust_profiles` .. `chrome2rust_unified_history`). |
+| **`chrome2rust-mcp`** | Yes | JSON-RPC 2.0 `stdio` MCP server built with `guap-mcp`, exposing 29 forensic tools (`27` read-only + `2` policy-gated disk-writing tools: `chrome2rust_cache_extract`, `chrome2rust_report`; default `ReadOnlyOnly` `-32003`). |
 | **`chrome2rust-cli`** | Yes | `clap`-based CLI (`chrome2rust`) with 15 subcommands, `--pick` native OS dialogs, `--audit-manifest`, and GUI launcher. |
 | **`chrome2rust-win32`** | Win32 FFI | Native Windows Common Controls GUI built on `winsafe 0.0.29` (ComCtl v6, PerMonitorV2 DPI). |
 | **`chrome2rust-iced`** | Yes | Cross-platform desktop GUI built on `iced 0.14` (`wgpu` + `tiny-skia` CPU fallback). |
