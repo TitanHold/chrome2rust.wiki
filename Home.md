@@ -55,7 +55,7 @@ chrome2rust report -o ./forensic_report.html --format html --decrypt
 # Compute deterministic SHA-256 Merkle chain-of-custody manifest
 chrome2rust custody -o ./custody_manifest.json
 
-# Start the stdio MCP server (8 tools)
+# Start the stdio MCP server (29 tools)
 chrome2rust mcp
 ```
 
