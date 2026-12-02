@@ -40,17 +40,22 @@ chrome2rust-mcp --tools
 
 ---
 
-## 3. Supported JSON-RPC 2.0 Methods
+## 3. Supported JSON-RPC 2.0 Methods & Policy Precedence
 
-- `initialize` — Returns `protocolVersion: "2024-11-05"`, `capabilities: { "tools": {} }`, and `serverInfo` (`chrome2rust-mcp` `v0.2.2`).
+- `initialize` — Returns `protocolVersion: "2024-11-05"`, `capabilities: { "tools": {}, "experimental": { "guapRollback": true } }`, and `serverInfo` (`chrome2rust-mcp` `v0.2.2`).
 - `ping` — Health check returning `{}`.
 - `notifications/*` (`notifications/initialized`, `notifications/cancelled`) — Handled silently with no response frame.
-- `tools/list` — Returns JSON Schema definitions for all 29 tools (`27` read-only + `2` mutating).
-- `tools/call` — Executes read-only or policy-gated tools and returns `content: [{ "type": "text", "text": "..." }]` with `isError`, or JSON-RPC error `-32003` on policy refusal.
+- `tools/list` — Returns JSON Schema definitions for all 29 tools (`8` legacy + `21` `guap-mcp` `BrowserTableAction` tools; `27` read-only + `2` mutating).
+- `tools/call` — Enforces `-32003` policy gates (`ReadOnlyOnly` default / `DryRunOnly` / `AllowMutating` + `confirm_destructive: true`, including pre-registry `enforce_conditional_carve_policy` for `extract_dir` on carving tools) **before** `validate_against_schema` (`-32602`), then executes the tool and returns `content: [{ "type": "text", "text": "..." }]` with `isError`.
+- `guap/rollback` — Executes or dry-runs compensating output cleanup from `RollbackSnapshot` payloads under the active `PolicyMode` (`ReadOnlyOnly` -> `-32003`, `DryRunOnly` requires `dry_run: true`, `AllowMutating` requires `confirm_destructive: true` unless `dry_run: true`).
+
+### Schema Parity Highlights
+- All 21 `BrowserTableAction` tools accept `sort` as `["string", "array"]` (e.g. `'visit_time:desc'` or `[{ column, direction }]`) and expose the `browser` filter property uniformly.
+- Legacy tool schemas dynamically expose `dry_run` (and `confirm_destructive` on mutating tools) via `ensure_legacy_schema_properties`.
 
 ---
 
-## 4. Exposed MCP Tools (29 Total: 27 Read-Only + 2 Mutating)
+## 4. Exposed MCP Tools (29 Total — 27 Read-Only + 2 Mutating)
 
 ### Core Chromium Cache & User Data Tools (8: 6 Read-Only + 2 Mutating)
 
@@ -79,3 +84,16 @@ All 21 multi-browser and carving tools carry `readOnlyHint: true` (passing optio
 
 > [!NOTE]
 > Destructive cache deletion (`chrome2rust cache delete`) is intentionally **not** exposed to MCP agents.
+
+---
+
+## 4. Compensating Rollback (`guap/rollback` & `RollbackSnapshot`)
+
+Disk-writing MCP invocations emit a `RollbackSnapshot` restored by `guap/rollback` (`capabilities.experimental.guapRollback = true`):
+
+| Tool | `RollbackSnapshot` Behavior | Compensating Restore (`guap/rollback`) |
+| :--- | :--- | :--- |
+| **`chrome2rust_cache_extract`** | Tracks newly extracted file paths via `extract_cache_entries_tracked` and `output_dir_existed` | Removes newly extracted files and empty newly created directories |
+| **`chrome2rust_carve_images` / `chrome2rust_carve_video`** (with `extract_dir`) | `ActionCommand::supports_rollback()` snapshots pre-existing `extract_dir` files (up to `4 MiB` inline backup) | Removes newly carved files, restores modified files, and removes empty newly created `extract_dir` |
+| **`chrome2rust_custody`** (with `output_manifest`) | Captures prior `output_manifest` bytes (up to `4 MiB`) and `missing_dirs` | Restores pre-existing manifest or deletes created manifest and empty parent dirs |
+| **`chrome2rust_report`** | Captures prior bytes (up to `4 MiB`) across single output or `all` bundle (`.html`/`.json`/`.md`) and `missing_dirs` | Restores overwritten report files or deletes newly created files and empty parent dirs |

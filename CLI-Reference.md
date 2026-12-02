@@ -80,8 +80,9 @@ chrome2rust gui [PATH] [--iced] [--decrypt] [--key <KEY_OR_HEX>]
 
 ### 9. `mcp` — Model Context Protocol Server
 ```bash
-chrome2rust mcp [--tools]
+chrome2rust mcp [--tools] [--dry-run-only] [--allow-mutating]
 ```
+*(Defaults to `ReadOnlyOnly`, enforcing `-32003` policy gates before `-32602` schema validation and advertising `capabilities.experimental.guapRollback = true`.)*
 
 ### 10. `fx` — Mozilla Firefox & Gecko Forensics
 ```bash

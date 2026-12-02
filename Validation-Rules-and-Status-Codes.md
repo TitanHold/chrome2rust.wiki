@@ -1,6 +1,6 @@
 # Validation Rules & Status Codes (`chrome2rust`)
 
-`chrome2rust` reports structured diagnostic warnings across cache parsing, SQLite snapshot extraction, decryption, and MIME spoofing detection.
+`chrome2rust` reports structured diagnostic warnings across cache parsing, SQLite snapshot extraction, decryption, and MIME spoofing detection. On the MCP server (`chrome2rust-mcp`), `tools/call` enforces `-32003` policy refusals before pre-execution JSON Schema validation (`guap_mcp::validate_against_schema` -> `-32602` invalid params).
 
 ---
 
