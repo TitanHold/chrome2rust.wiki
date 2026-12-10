@@ -21,7 +21,7 @@
 ---
 
 ### Project Links
-- [Main Repository](https://github.com/adpaolucci/chrome2rust)
+- [Main Repository](https://github.com/TitanHold/chrome2rust)
 - [Project Hub (`guap.ca`)](https://guap.ca/chrome2rust/)
-- [Releases & Checksums](https://github.com/adpaolucci/chrome2rust/releases)
-- [Security Advisories](https://github.com/adpaolucci/chrome2rust/security)
+- [Releases & Checksums](https://github.com/TitanHold/chrome2rust/releases)
+- [Security Advisories](https://github.com/TitanHold/chrome2rust/security)

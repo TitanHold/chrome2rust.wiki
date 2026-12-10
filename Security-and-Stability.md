@@ -22,4 +22,4 @@
 
 - **Opt-In Best-Effort Decryption (`--decrypt`)**: Sensitive credential/cookie decryption is disabled by default; explicit `--key` passphrases/hex keys and `--no-peanuts` allow strict investigator control.
 - **Air-Gapped HTML Reports**: Generated HTML reports enforce a strict **Content-Security-Policy** (`default-src 'none'`) and escape untrusted URL/header strings safely.
-- **Vulnerability Reporting**: See [`SECURITY.md`](https://github.com/adpaolucci/chrome2rust/blob/main/SECURITY.md) or submit a private advisory via GitHub Security Advisories.
+- **Vulnerability Reporting**: See [`SECURITY.md`](https://github.com/TitanHold/chrome2rust/blob/main/SECURITY.md) or submit a private advisory via GitHub Security Advisories.

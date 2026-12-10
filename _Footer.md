@@ -1,1 +1,1 @@
-**chrome2rust** (`v0.2.2`) • GUAP Ecosystem (`guap.ca`) • Rust 2024 Edition (1.89+) • Apache-2.0 License • `guap-kit` Powered • [Repository](https://github.com/adpaolucci/chrome2rust) • [Security Policy](https://github.com/adpaolucci/chrome2rust/blob/main/SECURITY.md)
+**chrome2rust** (`v0.2.2`) • GUAP Ecosystem (`guap.ca`) • Rust 2024 Edition (1.89+) • Apache-2.0 License • `guap-kit` Powered • [Repository](https://github.com/TitanHold/chrome2rust) • [Security Policy](https://github.com/TitanHold/chrome2rust/blob/main/SECURITY.md)
