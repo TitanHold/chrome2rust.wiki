@@ -12,6 +12,16 @@ Welcome to the official documentation hub for **`chrome2rust` (`v0.2.2`)** — a
 
 > **Platform Support:** Windows (`x86_64`) and Linux (`x86_64`). macOS is currently not supported for the time being.
 
+<!-- GUAP-ALPHA-START -->
+## v1 Alpha Pre-Release & Screenshots
+
+- **Initial v1 Alpha Release (`2026.12.15-08aa`)**: [Chrome2Rust v1 Alpha (2026.12.15-08aa)](https://github.com/TitanHold/chrome2rust/releases/tag/2026.12.15-08aa) *(Windows `x86_64` static CRT + Linux `x86_64`; macOS not currently supported; Windows Sandbox verified `20/20`)*.
+
+| Native Win32 (`chrome2rust-win32.exe`) | Cross-Platform Iced 0.14 (`chrome2rust-iced`) |
+| :---: | :---: |
+| ![chrome2rust Win32 GUI](https://raw.githubusercontent.com/TitanHold/chrome2rust/main/docs/screenshots/chrome2rust-win32.png) | ![chrome2rust Iced GUI](https://raw.githubusercontent.com/TitanHold/chrome2rust/main/docs/screenshots/chrome2rust-iced.png) |
+<!-- GUAP-ALPHA-END -->
+
 ---
 
 ## Core Design Goals
