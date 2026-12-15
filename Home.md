@@ -1,5 +1,6 @@
 # `chrome2rust` Project Wiki
 
+> [!WARNING]
 > **Status: Active Development — Not Ready for Public Use.** This project is under active pre-release development; APIs, CLI flags, schemas, and packaging may change without notice.
 
 Welcome to the official documentation hub for **`chrome2rust` (`v0.2.2`)** — a **100% pure-Rust Chromium-family HTTP cache inspector, read-only `User Data` forensic workstation, dual desktop console (`WinSafe Win32` + `Iced 0.14`), CLI orchestrator, and Model Context Protocol (MCP) server**.
@@ -22,7 +23,7 @@ Welcome to the official documentation hub for **`chrome2rust` (`v0.2.2`)** — a
 
 ---
 
-## Shipped Binaries (Workspace v0.2.2)
+## Workspace Binaries (v0.2.2)
 
 | Binary | Role | Platforms |
 | :--- | :--- | :--- |
