@@ -10,6 +10,8 @@ Welcome to the official documentation hub for **`chrome2rust` (`v0.2.2`)** — a
 - **Current Version:** `0.2.2` (`Rust 2024 Edition`, requires Rust `1.89+`)
 - **License:** Apache-2.0
 
+> **Platform Support:** Windows (`x86_64`) and Linux (`x86_64`). macOS is currently not supported for the time being.
+
 ---
 
 ## Core Design Goals
@@ -17,7 +19,7 @@ Welcome to the official documentation hub for **`chrome2rust` (`v0.2.2`)** — a
 1. **Read-Only Forensic Integrity:** Inspects Chrome `User Data`, profiles, SQLite databases (`History`, `Cookies`, `Login Data`, `Web Data`, `Favicons`), LevelDB/IndexedDB storage, SNSS `Sessions`, and HTTP caches without mutating live browser state (`sqlite_util` safe snapshot / read-only opens).
 2. **Dual Pure-Rust Desktop Consoles:**
    - **`chrome2rust-win32`** (**WinSafe `0.0.29`**): Zero-GPU authentic Win32 Common Controls GUI for Windows Desktops, Windows Server RDP triage, and Hyper-V/VMware VMs.
-   - **`chrome2rust-iced`** (**Iced `0.14`**): Retained-mode cross-platform GUI (`wgpu` + `tiny-skia` CPU fallback) shipping across Linux, macOS, and Windows (`chrome2rust gui --iced`).
+   - **`chrome2rust-iced`** (**Iced `0.14`**): Retained-mode cross-platform GUI (`wgpu` + `tiny-skia` CPU fallback) shipping across Windows and Linux (`chrome2rust gui --iced`).
 3. **Complete Cache & Artifact Coverage:** Parses both Chromium **Simple Cache** (`*_0` / `*_1` entries with `gzip`, `brotli`, `zstd`, `deflate` decompression and HTTP response/X.509 certificate pickle decoding) and **Blockfile Cache** (`index`, `data_0..3`, `f_xxxxxx`), plus magic-byte MIME mismatch detection.
 4. **Tamper-Evident Chain of Custody:** Computes deterministic per-artifact SHA-256 hashes and a balanced Merkle root (`chrome2rust custody` / `chrome2rust_custody`).
 
@@ -27,17 +29,17 @@ Welcome to the official documentation hub for **`chrome2rust` (`v0.2.2`)** — a
 
 | Binary | Role | Platforms |
 | :--- | :--- | :--- |
-| `chrome2rust` (`.exe`) | Unified CLI, cache/User Data forensic orchestrator, MCP subcommand, & GUI launcher | Windows, Linux, macOS |
+| `chrome2rust` (`.exe`) | Unified CLI, cache/User Data forensic orchestrator, MCP subcommand, & GUI launcher | Windows, Linux |
 | `chrome2rust-win32.exe` | Native zero-GPU Win32 Common Controls GUI via **WinSafe `0.0.29`** | Windows (default GUI) |
-| `chrome2rust-iced` (`.exe`) | Cross-platform **Iced `0.14`** desktop GUI (`wgpu` + `tiny-skia` fallback) | Linux, macOS, Windows (`--iced`) |
-| `chrome2rust-mcp` (`.exe`) | Standalone JSON-RPC 2.0 `stdio` Model Context Protocol (MCP) server (29 tools) | Windows, Linux, macOS |
+| `chrome2rust-iced` (`.exe`) | Cross-platform **Iced `0.14`** desktop GUI (`wgpu` + `tiny-skia` fallback) | Windows, Linux (`--iced`) |
+| `chrome2rust-mcp` (`.exe`) | Standalone JSON-RPC 2.0 `stdio` Model Context Protocol (MCP) server (29 tools) | Windows, Linux |
 
 ---
 
 ## Quick Start
 
 ```bash
-# Launch the default GUI (chrome2rust-win32 on Windows; chrome2rust-iced on Linux/macOS)
+# Launch the default GUI (chrome2rust-win32 on Windows; chrome2rust-iced on Linux)
 chrome2rust
 
 # Launch the cross-platform Iced UI explicitly
@@ -68,7 +70,7 @@ chrome2rust mcp
 
 ### Getting Started & Architecture
 - **[Workspace Architecture](Architecture)** — 8-crate dependency graph, discovery engine, Simple Cache / Blockfile backends, and User Data forensic pipeline.
-- **[Building, Testing & CI/CD](Building-Testing-and-CI-CD)** — Rust `1.89+` (2024 edition) toolchain setup, Linux/Windows/macOS dependencies, GitHub Actions CI, CodeQL, `cargo-deny`, Policy G10 Release workflows, and `packaging/` WinGet/Homebrew manifests.
+- **[Building, Testing & CI/CD](Building-Testing-and-CI-CD)** — Rust `1.89+` (2024 edition) toolchain setup, Windows/Linux dependencies, GitHub Actions CI, CodeQL, `cargo-deny`, Policy G10 Release workflows, and `packaging/` WinGet/Homebrew manifests.
 
 ### Desktop GUIs, Decisions & Hardening
 - **[Dual-GUI Guide (Win32 & Iced)](Dual-GUI-Guide)** — Feature walkthrough, launcher behavior, ComCtl v6 manifest, cache/forensic tabs, image preview, and WinSafe/Iced comparison.

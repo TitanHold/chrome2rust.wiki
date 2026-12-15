@@ -19,8 +19,8 @@ sudo apt-get update && sudo apt-get install -y \
   libxkbcommon-x11-dev libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev
 ```
 
-### macOS (`aarch64-apple-darwin` & `x86_64-apple-darwin`)
-- Xcode Command Line Tools (`xcode-select --install`) and Rust `1.89+`.
+### macOS (`Unsupported for Now`)
+- Platform Support: Windows (`x86_64`) and Linux (`x86_64`). macOS is currently not supported for the time being.
 
 ---
 
@@ -40,7 +40,7 @@ cargo build --workspace --release
 
 ## 3. GitHub Actions CI, CodeQL, `cargo-deny` & Policy G10 Releases
 
-- **`.github/workflows/ci.yml`**: Runs `cargo fmt --check`, `cargo clippy -- -D warnings`, `cargo test --workspace`, and release builds across Linux, Windows, and macOS, plus `EmbarkStudios/cargo-deny-action@v2` (`deny.toml`) auditing `advisories bans licenses sources`.
+- **`.github/workflows/ci.yml`**: Runs `cargo fmt --check`, `cargo clippy -- -D warnings`, `cargo test --workspace`, and release builds across Windows and Linux, plus `EmbarkStudios/cargo-deny-action@v2` (`deny.toml`) auditing `advisories bans licenses sources`.
 - **`.github/workflows/codeql.yml`**: Runs automated GitHub CodeQL static security analysis across Rust source code and GitHub Actions workflows on pushes, pull requests, and weekly schedules.
-- **`.github/workflows/release.yml`**: Governed by **GUAP Policy G10** (`YYYY.MM.DD-<h4 >` UTC date + 4-character lowercase commit SHA Git tags; Cargo SemVer `YYYY.M.D+<h4 >`) with protected `release-approval` environments; builds multi-target release archives (`x86_64-pc-windows-msvc`, `x86_64-unknown-linux-gnu`, `aarch64-apple-darwin`, `x86_64-apple-darwin`) with `SBOM-crates.txt`, per-target `.sha256` sidecars, and `SHA256SUMS.txt`.
+- **`.github/workflows/release.yml`**: Governed by **GUAP Policy G10** (`YYYY.MM.DD-<h4 >` UTC date + 4-character lowercase commit SHA Git tags; Cargo SemVer `YYYY.M.D+<h4 >`) with protected `release-approval` environments; builds multi-target release archives (`x86_64-pc-windows-msvc` and `x86_64-unknown-linux-gnu`; macOS is currently not supported for the time being) with `SBOM-crates.txt`, per-target `.sha256` sidecars, and `SHA256SUMS.txt`.
 - **`packaging/`**: Contains WinGet (`packaging/winget/`) and Homebrew (`packaging/homebrew/chrome2rust.rb`) manifests.

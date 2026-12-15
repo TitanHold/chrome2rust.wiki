@@ -7,7 +7,7 @@
 ## 1. Launching Either GUI
 
 ```bash
-# Platform default: WinSafe Win32 on Windows; Iced 0.14 on Linux/macOS
+# Platform default: WinSafe Win32 on Windows; Iced 0.14 on Linux
 chrome2rust
 
 # Force cross-platform Iced GUI on Windows
@@ -29,7 +29,7 @@ chrome2rust-iced --decrypt
 ---
 
 ## 3. `chrome2rust-iced` (`iced 0.14`)
-- **Target Platforms**: Linux, macOS (Apple Silicon & Intel), and Windows.
+- **Target Platforms**: Linux, and Windows.
 - **Rendering Backend**: GPU-accelerated `wgpu` with automatic `tiny-skia` software rasterizer fallback.
 - **Features**:
   - **Cache Explorer & Payload Extraction Dialog (`ExtractDialogState`)**: Supports all 8 export formats (`Tabular`, `CSV`, `TSV`, `HTML Horizontal`, `HTML Vertical`, `XML`, `JSON`, `URLs`), `--website-dirs`, `--use-detected-ext`, and filename mode selection.

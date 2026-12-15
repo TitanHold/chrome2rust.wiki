@@ -1,6 +1,6 @@
 # CLI Reference (`chrome2rust`)
 
-Invoking `chrome2rust` with no arguments launches the platform-default desktop GUI (`chrome2rust-win32.exe` on Windows; `chrome2rust-iced` on Linux/macOS).
+Invoking `chrome2rust` with no arguments launches the platform-default desktop GUI (`chrome2rust-win32.exe` on Windows; `chrome2rust-iced` on Linux).
 
 ---
 

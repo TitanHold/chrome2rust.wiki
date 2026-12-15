@@ -35,7 +35,7 @@ Supports both Blink-based Opera profiles and legacy Presto (`dcache4.url`, `glob
 | `opera history` | `chrome2rust_opera_history` | Inspect Opera Blink `History` SQLite & Presto `global_history.dat` / `opera6.adr` |
 
 ### Apple Safari (`chrome2rust safari`)
-Pure-Rust Apple binary `bplist00` (`plist`), `Cache.db`, and `History.db` parsers run natively on Windows, Linux, and macOS:
+Pure-Rust Offline Apple binary `bplist00` (`plist`), `Cache.db`, and `History.db` fixture parsers run natively on Windows and Linux:
 
 | CLI Subcommand | MCP Tool ID | Description |
 | :--- | :--- | :--- |
