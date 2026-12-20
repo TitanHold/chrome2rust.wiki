@@ -7,7 +7,7 @@ Welcome to the official documentation hub for **`chrome2rust` (`v0.2.2`)** — a
 
 - **Repository:** <https://github.com/TitanHold/chrome2rust>
 - **Ecosystem Hub:** <https://guap.ca/chrome2rust/> (part of the GUAP ecosystem)
-- **Current Version:** `0.2.2` (`Rust 2024 Edition`, requires Rust `1.89+`)
+- **Current Version:** `0.2.2` (`Rust 2024 Edition`, requires Rust `1.92+`)
 - **License:** Apache-2.0
 
 > **Platform Support:** Windows (`x86_64`) and Linux (`x86_64`). macOS is currently not supported for the time being.
@@ -80,7 +80,7 @@ chrome2rust mcp
 
 ### Getting Started & Architecture
 - **[Workspace Architecture](Architecture)** — 8-crate dependency graph, discovery engine, Simple Cache / Blockfile backends, and User Data forensic pipeline.
-- **[Building, Testing & CI/CD](Building-Testing-and-CI-CD)** — Rust `1.89+` (2024 edition) toolchain setup, Windows/Linux dependencies, GitHub Actions CI, CodeQL, `cargo-deny`, Policy G10 Release workflows, and `packaging/` WinGet/Homebrew manifests.
+- **[Building, Testing & CI/CD](Building-Testing-and-CI-CD)** — Rust `1.92+` (2024 edition) toolchain setup, Windows/Linux dependencies, GitHub Actions CI, CodeQL, `cargo-deny`, Policy G10 Release workflows, and `packaging/` WinGet/Homebrew manifests.
 
 ### Desktop GUIs, Decisions & Hardening
 - **[Dual-GUI Guide (Win32 & Iced)](Dual-GUI-Guide)** — Feature walkthrough, launcher behavior, ComCtl v6 manifest, cache/forensic tabs, image preview, and WinSafe/Iced comparison.

@@ -1,6 +1,6 @@
 # Workspace Architecture (`chrome2rust`)
 
-`chrome2rust` uses an **8-crate Cargo workspace** (`resolver = "2"`, Rust 2024 Edition, MSRV `1.89`) strictly separating read-only browser discovery, cache parsing, SQLite/LevelDB forensics, report rendering, CLI/MCP automation, and desktop GUIs.
+`chrome2rust` uses an **8-crate Cargo workspace** (`resolver = "2"`, Rust 2024 Edition, MSRV `1.92`) strictly separating read-only browser discovery, cache parsing, SQLite/LevelDB forensics, report rendering, CLI/MCP automation, and desktop GUIs.
 
 ---
 

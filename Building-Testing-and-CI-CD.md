@@ -1,13 +1,13 @@
 # Building, Testing & CI/CD (`chrome2rust`)
 
-`chrome2rust` is an **8-crate Cargo workspace** targeting **Rust 2024 Edition** with MSRV **1.89+**.
+`chrome2rust` is an **8-crate Cargo workspace** targeting **Rust 2024 Edition** with MSRV **1.92+**.
 
 ---
 
 ## 1. Local Toolchain & Platform Dependencies
 
 ### Windows (`x86_64-pc-windows-msvc`)
-- Rust `1.89+` (`rustup toolchain install stable`) with `rustfmt` and `clippy`.
+- Rust `1.92+` (`rustup toolchain install stable`) with `rustfmt` and `clippy`.
 - Builds all 4 binaries (`chrome2rust`, `chrome2rust-win32`, `chrome2rust-iced`, `chrome2rust-mcp`).
 
 ### Linux (`ubuntu-latest`)
